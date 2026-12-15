@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mine Operations Data Pipeline | Zac Hollyock</title>
+    <meta name="description" content="How I turned messy mine site spreadsheets into one Power BI report for production, maintenance and safety, step by step.">
+    <meta name="theme-color" content="#12313A">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238B5E3C'/%3E%3Ctext x='32' y='42' font-family='system-ui,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EZH%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+    <link rel="stylesheet" href="../portfolio.css?v=1">
+    <!-- Iconify: loads every tool logo on this page -->
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+</head>
+<body>
+    <div class="topbar">
+        <div class="container topbar-inner">
+            <a href="../index.html" class="brand wordmark" aria-label="Zac Hollyock home"><span class="wordmark-mark" aria-hidden="true">ZH</span>Zac Hollyock</a>
+            <nav aria-label="Main">
+                <ul>
+                    <li><a href="../index.html#about">About</a></li>
+                    <li><a href="../index.html#projects">Projects</a></li>
+                    <li><a href="../index.html#certificates">Certificates</a></li>
+                    <li><a href="../index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <header class="page-head">
+        <div class="container">
+            <a href="../index.html#projects" class="back-link">Back to projects</a>
+            <h1>Mine Operations Data Pipeline</h1>
+            <p class="lead">Transforming imperfect site data into a unified production, maintenance and safety dashboard.</p>
+        </div>
+    </header>
+
+    <main>
+        <section id="overview" class="section">
+            <div class="container overview">
+                <h2>Overview</h2>
+                <div>
+                    <p class="about-text">Mine site data was spread across messy Excel files with no single source of truth. I built a pipeline that ingests, cleans and models the data, then brings it together in one Power BI dashboard.</p>
+                    <p class="demo-note">Demo project: built on synthetic data modelled on a typical iron ore operation, to show the whole process end to end.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="pipeline" class="section">
+            <div class="container">
+                <h2>The pipeline</h2>
+
+                <!-- ===== Stage 1: Raw data ===== -->
+                <div class="stage">
+                    <div class="stage-text">
+                        <h3>Raw data</h3>
+                        <p>Production, maintenance and HSE data arrived as separate Excel files with inconsistent equipment IDs, mixed date formats, duplicate rows and missing shifts.</p>
+                    </div>
+
+                    <div class="tabs">
+                        <div class="tab-buttons">
+                            <button type="button" class="tab-button active" data-tab="production">Production</button>
+                            <button type="button" class="tab-button" data-tab="maintenance">Maintenance</button>
+                            <button type="button" class="tab-button" data-tab="hse">HSE</button>
+                        </div>
+
+                        <img src="../images/messy_data_sample.jpg" alt="Raw production export with problems highlighted" width="2453" height="910"
+                             class="stage-img tab-panel active" id="production">
+                        <img src="../images/maintenance_data_sample.jpg" alt="Raw maintenance downtime log with problems highlighted" width="2640" height="910"
+                             class="stage-img tab-panel" id="maintenance">
+                        <img src="../images/hse_data_sample.jpg" alt="Raw HSE leading indicator matrix with problems highlighted" width="2057" height="1029"
+                             class="stage-img tab-panel" id="hse">
+                    </div>
+                </div>
+
+                <!-- ===== Transition: Ingest ===== -->
+                <div class="transition">
+                    <p class="transition-step">Ingest</p>
+                    <div class="transition-body">
+                        <p class="transition-text">All Excel sheets are loaded into the raw layer unchanged, tagged with their source file and sheet.</p>
+                        <ul class="skills transition-tools">
+                            <li><iconify-icon icon="logos:python"></iconify-icon> Python</li>
+                            <li><iconify-icon icon="logos:pandas"></iconify-icon> pandas</li>
+                            <li><iconify-icon icon="devicon:duckdb"></iconify-icon> DuckDB</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- ===== Stage 2: Cleaning ===== -->
+                <div class="stage">
+                    <div class="stage-text">
+                        <h3>Cleaning</h3>
+                        <p>The same records after cleaning in dbt. Every cell that was wrong in the raw data is shaded green: IDs standardised, names matched to the roster, dates and units fixed, duplicates removed, and new columns such as downtime hours and failed component worked out.</p>
+                    </div>
+
+                    <div class="tabs">
+                        <div class="tab-buttons">
+                            <button type="button" class="tab-button active" data-tab="clean-production">Production</button>
+                            <button type="button" class="tab-button" data-tab="clean-maintenance">Maintenance</button>
+                            <button type="button" class="tab-button" data-tab="clean-hse">HSE</button>
+                        </div>
+
+                        <img src="../images/clean_data_sample.jpg" alt="Production loads after cleaning, fixed values in green" width="2607" height="851"
+                             class="stage-img tab-panel active" id="clean-production">
+                        <img src="../images/clean_maintenance_sample.jpg" alt="Maintenance work orders after cleaning, fixed values in green" width="2728" height="792"
+                             class="stage-img tab-panel" id="clean-maintenance">
+                        <img src="../images/clean_hse_sample.jpg" alt="HSE leading indicators after cleaning, one row per person per day per metric" width="2332" height="1148"
+                             class="stage-img tab-panel" id="clean-hse">
+                    </div>
+                </div>
+
+                <!-- ===== Transition: Model ===== -->
+                <div class="transition">
+                    <p class="transition-step">Model</p>
+                    <div class="transition-body">
+                        <p class="transition-text">Cleaned tables are reshaped into fact and dimension marts in dbt, ready for reporting.</p>
+                        <ul class="skills transition-tools">
+                            <li><iconify-icon icon="logos:dbt-icon"></iconify-icon> dbt</li>
+                            <li><iconify-icon icon="devicon:duckdb"></iconify-icon> DuckDB</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- ===== Stage 3: Data marts ===== -->
+                <div class="stage">
+                    <div class="stage-text">
+                        <h3>Data marts</h3>
+                        <p>The clean data is organised into a star schema: three fact tables (loads, downtime and HSE) linked to shared date, equipment and people dimensions. Every report can be filtered the same way, and totals like tonnes are never double counted.</p>
+                    </div>
+
+                    <div class="tabs">
+                        <div class="tab-buttons">
+                            <button type="button" class="tab-button active" data-tab="mart-model">Data model</button>
+                            <button type="button" class="tab-button" data-tab="mart-sample">Mart sample</button>
+                        </div>
+
+                        <img src="../images/data_marts.png" alt="Star schema with fact tables for loads, downtime and HSE linked to date, equipment and people dimensions" width="1080" height="888"
+                             class="stage-img tab-panel active" id="mart-model">
+                        <img src="../images/mart_table.png" alt="Sample rows from the fct_loads mart queried in DuckDB" width="1068" height="823"
+                             class="stage-img tab-panel" id="mart-sample">
+                    </div>
+                </div>
+
+                <!-- ===== Transition: Visualise ===== -->
+                <div class="transition">
+                    <p class="transition-step">Visualise</p>
+                    <div class="transition-body">
+                        <p class="transition-text">The marts feed a Power BI report with KPIs calculated once in DAX and reused across every page.</p>
+                        <ul class="skills transition-tools">
+                            <li><iconify-icon icon="logos:microsoft-power-bi"></iconify-icon> Power BI</li>
+                            <li><iconify-icon icon="tabler:math-function"></iconify-icon> DAX</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- ===== Stage 4: Dashboard ===== -->
+                <div class="stage">
+                    <div class="stage-text">
+                        <h3>Dashboard</h3>
+                        <p>One report covering production, maintenance and safety, filtered by the same date, crew and equipment slicers.</p>
+                        <p class="report-link"><a href="../images/mine-operations-dashboard.pdf" target="_blank" rel="noopener">Download the full report (PDF)</a></p>
+                    </div>
+
+                    <div class="tabs">
+                        <div class="tab-buttons">
+                            <button type="button" class="tab-button active" data-tab="dash-production">Production</button>
+                            <button type="button" class="tab-button" data-tab="dash-maintenance">Maintenance</button>
+                            <button type="button" class="tab-button" data-tab="dash-hse">HSE</button>
+                        </div>
+
+                        <img src="../images/dashboard_production.png" alt="Production dashboard showing total tonnes, load count, payload compliance, strip ratio and tonnes by shift, destination and truck" width="1800" height="1032"
+                             class="stage-img tab-panel active" id="dash-production">
+                        <img src="../images/dashboard_maintenance.png" alt="Maintenance dashboard showing physical availability, MTBF, MTTR, a downtime Pareto by component, bad-actor scatter and downtime heatmap" width="1800" height="1032"
+                             class="stage-img tab-panel" id="dash-maintenance">
+                        <img src="../images/dashboard_hse.png" alt="HSE dashboard showing a crew safety scorecard, weekly hazard reports vs near misses, hazard reports by role and crew rankings" width="1800" height="1032"
+                             class="stage-img tab-panel" id="dash-hse">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <a href="../index.html" class="brand wordmark"><span class="wordmark-mark" aria-hidden="true">ZH</span>Zac Hollyock</a>
+            <ul class="footer-links">
+                <li><a href="../index.html#projects">Projects</a></li>
+                <li><a href="../index.html#certificates">Certificates</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+            <p class="legal">© 2026 Zac Hollyock, Perth WA</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>

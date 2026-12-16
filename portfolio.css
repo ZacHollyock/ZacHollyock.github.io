@@ -98,7 +98,7 @@ a.card:hover { color: var(--color-ink); transform: translateY(-2px); border-colo
 @media (max-width: 60rem) {
     .about-grid, .card-feature, .entry, .hero-split { grid-template-columns: minmax(0, 1fr); }
     .hero-split { gap: var(--space-xl); }
-    .portrait { justify-self: start; max-width: 320px; }
+    .portrait { justify-self: start; max-width: 180px; }
     .entry { gap: var(--space-xs); }
     .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .hero-plain { padding-block: var(--space-3xl) var(--space-2xl); }

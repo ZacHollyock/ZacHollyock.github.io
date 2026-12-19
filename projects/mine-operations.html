@@ -10,11 +10,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
-    <link rel="stylesheet" href="../portfolio.css?v=3">
+    <link rel="stylesheet" href="../portfolio.css?v=4">
     <!-- Iconify: loads every tool logo on this page -->
     <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
 </head>
-<body>
+<body id="top">
     <div class="topbar">
         <div class="container topbar-inner">
             <a href="../index.html" class="brand wordmark" aria-label="Zac Hollyock home"><span class="wordmark-mark" aria-hidden="true">ZH</span>Zac Hollyock</a>
@@ -32,25 +32,125 @@
     <header class="page-head">
         <div class="container">
             <a href="../index.html#projects" class="back-link">Back to projects</a>
+            <p class="eyebrow">Data engineering and Power BI</p>
             <h1>Mine Operations Data Pipeline</h1>
             <p class="lead">Transforming imperfect site data into a unified production, maintenance and safety dashboard.</p>
+
+            <dl class="case-meta">
+                <div><dt>Role</dt><dd>Solo project: pipeline, model and report</dd></div>
+                <div><dt>Tools</dt><dd>Python, dbt, DuckDB, Power BI, DAX</dd></div>
+                <div><dt>Data</dt><dd>Synthetic, modelled on an iron ore operation</dd></div>
+                <div><dt>Status</dt><dd>Ongoing: I keep improving it</dd></div>
+            </dl>
+
+            <div class="hero-actions">
+                <a class="button" href="#dashboard">See the dashboard</a>
+                <a class="button button-secondary" href="../images/mine-operations-dashboard.pdf" target="_blank" rel="noopener">Report as PDF</a>
+                <!-- When you're happy to share it, add the .pbix file to files/ and uncomment:
+                <a class="button button-secondary" href="../files/mine-operations.pbix" download>Download .pbix</a>
+                -->
+            </div>
+
+            <nav class="page-toc" aria-label="On this page">
+                <a href="#summary">At a glance</a>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#kpis">KPIs</a>
+                <a href="#pipeline">How I built it</a>
+            </nav>
         </div>
     </header>
 
     <main>
-        <section id="overview" class="section">
-            <div class="container overview">
-                <h2>Overview</h2>
-                <div>
-                    <p class="about-text">Mine site data was spread across messy Excel files with no single source of truth. I built a pipeline that ingests, cleans and models the data, then brings it together in one Power BI dashboard.</p>
-                    <p class="demo-note">Demo project: built on synthetic data modelled on a typical iron ore operation, to show the whole process end to end.</p>
+        <!-- ===== At a glance: what a busy reader wants first ===== -->
+        <section id="summary" class="section">
+            <div class="container">
+                <h2 class="case-h2">At a glance</h2>
+                <dl class="glance">
+                    <div class="glance-item">
+                        <dt>The problem</dt>
+                        <dd>Mine site data was spread across messy Excel files with no single source of truth.</dd>
+                    </div>
+                    <div class="glance-item">
+                        <dt>Who it's for</dt>
+                        <dd>Site teams who track production, maintenance and safety.</dd>
+                    </div>
+                    <div class="glance-item">
+                        <dt>What I built</dt>
+                        <dd>A pipeline that ingests, cleans and models the data into a star schema, and a three-page Power BI report on top.</dd>
+                    </div>
+                    <div class="glance-item">
+                        <dt>The result</dt>
+                        <dd>One report for production, maintenance and safety, filtered by the same date, crew and equipment slicers.</dd>
+                    </div>
+                </dl>
+                <p class="demo-note">Demo project: built on synthetic data modelled on a typical iron ore operation, to show the whole process end to end.</p>
+            </div>
+        </section>
+
+        <!-- ===== The dashboard: the result first, the build after ===== -->
+        <section id="dashboard" class="section">
+            <div class="container">
+                <div class="case-head">
+                    <h2 class="case-h2">The dashboard</h2>
+                    <p class="lead">One report covering production, maintenance and safety, filtered by the same date, crew and equipment slicers.</p>
+                </div>
+
+                <!-- LIVE REPORT (optional). In Power BI Service: File > Embed report > Publish to web,
+                     paste the link into src and uncomment. The data is synthetic, but anyone can see it.
+                <figure class="demo frame">
+                    <iframe class="embed" title="Mine operations Power BI report" src="PASTE-PUBLISH-TO-WEB-LINK" loading="lazy" allowfullscreen></iframe>
+                    <figcaption>Interactive Power BI report. Best viewed on a computer.</figcaption>
+                </figure>
+                -->
+
+                <div class="tabs">
+                    <div class="tab-buttons">
+                        <button type="button" class="tab-button active" data-tab="dash-production">Production</button>
+                        <button type="button" class="tab-button" data-tab="dash-maintenance">Maintenance</button>
+                        <button type="button" class="tab-button" data-tab="dash-hse">HSE</button>
+                    </div>
+
+                    <img src="../images/dashboard_production.png" alt="Production dashboard showing total tonnes, load count, payload compliance, strip ratio and tonnes by shift, destination and truck" width="1800" height="1032"
+                         class="stage-img tab-panel active" id="dash-production">
+                    <img src="../images/dashboard_maintenance.png" alt="Maintenance dashboard showing physical availability, MTBF, MTTR, a downtime Pareto by component, bad-actor scatter and downtime heatmap" width="1800" height="1032"
+                         class="stage-img tab-panel" id="dash-maintenance">
+                    <img src="../images/dashboard_hse.png" alt="HSE dashboard showing a crew safety scorecard, weekly hazard reports vs near misses, hazard reports by role and crew rankings" width="1800" height="1032"
+                         class="stage-img tab-panel" id="dash-hse">
+                </div>
+                <p class="report-link"><a href="../images/mine-operations-dashboard.pdf" target="_blank" rel="noopener">Download the full report (PDF)</a></p>
+            </div>
+        </section>
+
+        <!-- ===== KPIs: what each number means. Check each definition matches your DAX ===== -->
+        <section id="kpis" class="section">
+            <div class="container">
+                <div class="case-head">
+                    <h2 class="case-h2">The KPIs</h2>
+                    <p class="lead">Each one is a DAX measure, defined once and reused across every page.</p>
+                </div>
+                <div class="table-wrap">
+                    <table class="kpi-table">
+                        <thead>
+                            <tr><th scope="col">KPI</th><th scope="col">How it's calculated</th><th scope="col">Page</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Total tonnes</td><td>Sum of payload across all loads</td><td>Production</td></tr>
+                            <tr><td>Payload compliance</td><td>Share of loads within the target payload range</td><td>Production</td></tr>
+                            <tr><td>Strip ratio</td><td>Waste tonnes ÷ ore tonnes</td><td>Production</td></tr>
+                            <tr><td>Physical availability</td><td>(Calendar hours − downtime hours) ÷ calendar hours</td><td>Maintenance</td></tr>
+                            <tr><td>MTBF</td><td>Operating hours ÷ number of failures</td><td>Maintenance</td></tr>
+                            <tr><td>MTTR</td><td>Downtime hours ÷ number of failures</td><td>Maintenance</td></tr>
+                            <tr><td>Hazard reports vs near misses</td><td>Weekly count of each, by crew and role</td><td>HSE</td></tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </section>
 
+        <!-- ===== How I built it ===== -->
         <section id="pipeline" class="section">
             <div class="container">
-                <h2>The pipeline</h2>
+                <h2>How I built it</h2>
 
                 <!-- ===== Stage 1: Raw data ===== -->
                 <div class="stage">
@@ -147,7 +247,7 @@
                 <div class="transition">
                     <p class="transition-step">Visualise</p>
                     <div class="transition-body">
-                        <p class="transition-text">The marts feed a Power BI report with KPIs calculated once in DAX and reused across every page.</p>
+                        <p class="transition-text">The marts feed the Power BI report <a href="#dashboard">shown above</a>, with KPIs calculated once in DAX and reused across every page.</p>
                         <ul class="skills transition-tools">
                             <li><iconify-icon icon="logos:microsoft-power-bi"></iconify-icon> Power BI</li>
                             <li><iconify-icon icon="tabler:math-function"></iconify-icon> DAX</li>
@@ -155,31 +255,67 @@
                     </div>
                 </div>
 
-                <!-- ===== Stage 4: Dashboard ===== -->
-                <div class="stage">
-                    <div class="stage-text">
-                        <h3>Dashboard</h3>
-                        <p>One report covering production, maintenance and safety, filtered by the same date, crew and equipment slicers.</p>
-                        <p class="report-link"><a href="../images/mine-operations-dashboard.pdf" target="_blank" rel="noopener">Download the full report (PDF)</a></p>
-                    </div>
+            </div>
+        </section>
 
-                    <div class="tabs">
-                        <div class="tab-buttons">
-                            <button type="button" class="tab-button active" data-tab="dash-production">Production</button>
-                            <button type="button" class="tab-button" data-tab="dash-maintenance">Maintenance</button>
-                            <button type="button" class="tab-button" data-tab="dash-hse">HSE</button>
-                        </div>
+        <!-- ===== READY TO FILL IN (hidden until you uncomment each one) =====
 
-                        <img src="../images/dashboard_production.png" alt="Production dashboard showing total tonnes, load count, payload compliance, strip ratio and tonnes by shift, destination and truck" width="1800" height="1032"
-                             class="stage-img tab-panel active" id="dash-production">
-                        <img src="../images/dashboard_maintenance.png" alt="Maintenance dashboard showing physical availability, MTBF, MTTR, a downtime Pareto by component, bad-actor scatter and downtime heatmap" width="1800" height="1032"
-                             class="stage-img tab-panel" id="dash-maintenance">
-                        <img src="../images/dashboard_hse.png" alt="HSE dashboard showing a crew safety scorecard, weekly hazard reports vs near misses, hazard reports by role and crew rankings" width="1800" height="1032"
-                             class="stage-img tab-panel" id="dash-hse">
-                    </div>
+        KEY DAX MEASURES: paste two or three of your real measures.
+        <section id="dax" class="section">
+            <div class="container stage">
+                <div class="stage-text">
+                    <h3>Key DAX measures</h3>
+                    <p>One line on what makes these interesting.</p>
+                </div>
+                <div class="dax-list">
+                    <figure class="dax">
+                        <figcaption>Measure name</figcaption>
+<pre><code>Measure Name =
+DIVIDE ( [Something], [Something Else] )</code></pre>
+                        <p class="dax-note">Why it's written this way.</p>
+                    </figure>
                 </div>
             </div>
         </section>
+
+        WHAT THE REPORT SHOWS: three findings from the data, each with the evidence and what a manager could do.
+        <section id="insights" class="section">
+            <div class="container">
+                <div class="case-head">
+                    <h2 class="case-h2">What the report shows</h2>
+                    <p class="lead">Findings from the demo data, and what a site team could do about each one.</p>
+                </div>
+                <ol class="insights">
+                    <li>
+                        <h3>Finding, as a plain sentence</h3>
+                        <p>The evidence: which visual, which number.</p>
+                        <p class="insight-action">What to do about it.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        DESIGN CHOICES AND NEXT STEPS
+        <section id="next" class="section">
+            <div class="container pair-cols">
+                <div>
+                    <h2 class="case-h2">Design choices</h2>
+                    <ul class="case-list"><li>Why the layout, colours, drill-through and slicers are the way they are.</li></ul>
+                </div>
+                <div>
+                    <h2 class="case-h2">What I'd do next</h2>
+                    <ul class="case-list"><li>The next improvement you plan, and what you'd do differently.</li></ul>
+                </div>
+            </div>
+        </section>
+        ===== -->
+
+        <nav class="case-nav" aria-label="More projects">
+            <div class="container case-nav-inner">
+                <a href="../index.html#projects">All projects</a>
+                <a href="#top">Back to top</a>
+            </div>
+        </nav>
     </main>
 
     <footer>

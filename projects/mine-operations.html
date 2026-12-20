@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
-    <link rel="stylesheet" href="../portfolio.css?v=5">
+    <link rel="stylesheet" href="../portfolio.css?v=6">
 </head>
 <body id="top">
     <div class="topbar">
@@ -38,7 +38,6 @@
                 <div><dt>Role</dt><dd>Solo project: data prep, model and report</dd></div>
                 <div><dt>Tools</dt><dd>Power BI, Power Query, DAX</dd></div>
                 <div><dt>Data</dt><dd>Synthetic: a WA open-pit contractor, 1 Jan to 31 Dec 2025</dd></div>
-                <div><dt>Status</dt><dd>Ongoing: I keep improving it</dd></div>
             </dl>
 
             <div class="hero-actions">
@@ -106,19 +105,19 @@
                 <div class="stage">
                     <div class="stage-text">
                         <h3>Raw data</h3>
-                        <p>The dataset is generated: a year of shift-by-shift logs for a synthetic WA open-pit contractor, with errors added on purpose the way they turn up on site. These rows are from the drill log. Problems are shaded red: lower-case IDs with stray spaces (shown as dots), a stray letter on a code, a misspelt pit name, a date in the wrong format, blank cells and a row entered twice.</p>
+                        <p>The dataset is generated: a year of shift-by-shift logs for a synthetic WA open-pit contractor, with errors added on purpose the way they turn up on site. These rows are from the drill log. Problems are shaded red: lower-case IDs with stray spaces around them (shown in quotes), a stray letter on a code, a misspelt pit name, a date in the wrong format, blank cells and and a row entered twice (marked "duplicate").</p>
                     </div>
                     <div class="table-wrap">
 <table class="data-table">
 <thead><tr><th scope="col">Log ID</th><th scope="col">Date</th><th scope="col">Shift</th><th scope="col">Crew</th><th scope="col">Pit</th><th scope="col">Rig</th><th scope="col">Shot</th><th scope="col">Planned m</th><th scope="col">Drilled m</th><th scope="col">Rig h</th><th scope="col">Delay</th></tr></thead><tbody>
-<tr><td>DRLOG-066-DR003</td><td>2025-02-02</td><td>NS</td><td class="cell-bad">&middot;b&middot;</td><td>Pit C</td><td>DR003</td><td>C-405-106</td><td>180</td><td>190.0</td><td>9.4</td><td>D007</td></tr>
+<tr><td>DRLOG-066-DR003</td><td>2025-02-02</td><td>NS</td><td class="cell-bad"><code class="raw-value">"&nbsp;b&nbsp;"</code></td><td>Pit C</td><td>DR003</td><td>C-405-106</td><td>180</td><td>190.0</td><td>9.4</td><td>D007</td></tr>
 <tr><td>DRLOG-251-DR002</td><td>2025-05-06</td><td>DS</td><td>A</td><td>Pit B</td><td>DR002</td><td>B-380-119</td><td>160</td><td>194.7</td><td>9.7</td><td>D002</td></tr>
+<tr><td class="cell-bad">DRLOG-251-DR002 <span class="dup-tag">duplicate</span></td><td>2025-05-06</td><td>DS</td><td>A</td><td>Pit B</td><td>DR002</td><td>B-380-119</td><td>160</td><td>194.7</td><td>9.7</td><td>D002</td></tr>
 <tr><td>DRLOG-097-DR003</td><td class="cell-bad">2025/02/18</td><td>DS</td><td>C</td><td>Pit C</td><td>DR003</td><td>C-405-108</td><td>160</td><td>138.6</td><td>9.6</td><td>D007</td></tr>
 <tr><td>DRLOG-125-DR002</td><td>2025-03-04</td><td>DS</td><td>A</td><td class="cell-bad">Pitt B</td><td>DR002</td><td>B-385-110</td><td>190</td><td>133.1</td><td>9.1</td><td>D003</td></tr>
-<tr><td class="cell-bad">DRLOG-251-DR002</td><td class="cell-bad">2025-05-06</td><td class="cell-bad">DS</td><td class="cell-bad">A</td><td class="cell-bad">Pit B</td><td class="cell-bad">DR002</td><td class="cell-bad">B-380-119</td><td class="cell-bad">160</td><td class="cell-bad">194.7</td><td class="cell-bad">9.7</td><td class="cell-bad">D002</td></tr>
 <tr><td>DRLOG-329-DR002</td><td>2025-06-14</td><td>DS</td><td>C</td><td>Pit B</td><td class="cell-bad"><em>blank</em></td><td>&ndash;</td><td>0</td><td>0.0</td><td>0.6</td><td>D007</td></tr>
 <tr><td>DRLOG-526-DR002</td><td>2025-09-20</td><td>NS</td><td class="cell-bad"><em>blank</em></td><td>Pit B</td><td>DR002</td><td>&ndash;</td><td>0</td><td>0.0</td><td>0.3</td><td>D007</td></tr>
-<tr><td>DRLOG-659-DR001</td><td>2025-11-26</td><td>DS</td><td>C</td><td>Pit A</td><td>DR001</td><td>&ndash;</td><td>0</td><td>0.0</td><td>0.5</td><td class="cell-bad">&middot;d002&middot;</td></tr>
+<tr><td>DRLOG-659-DR001</td><td>2025-11-26</td><td>DS</td><td>C</td><td>Pit A</td><td>DR001</td><td>&ndash;</td><td>0</td><td>0.0</td><td>0.5</td><td class="cell-bad"><code class="raw-value">"&nbsp;d002&nbsp;"</code></td></tr>
 </tbody></table>
                     </div>
                 </div>

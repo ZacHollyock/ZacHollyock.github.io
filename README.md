@@ -8,7 +8,7 @@ Plain HTML and CSS, no build step. Open `index.html` in a browser to preview.
 
 ## Adding a certificate you've passed
 
-In `index.html`, find the certificate under "Working towards", move its `<li>` into the "Earned" list, change `class="cert cert-slot"` to `class="cert"`, and swap the status line for the date and verify link. The steps are also in a comment above that list.
+In `index.html`, copy one `<li class="cert">` in the Certificates section, paste it at the top of the list, and change the name, issuer, date and verify link. The steps are also in a comment above that list.
 
 ## Projects
 

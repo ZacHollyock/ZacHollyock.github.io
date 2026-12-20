@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
-    <link rel="stylesheet" href="portfolio.css?v=5">
+    <link rel="stylesheet" href="portfolio.css?v=6">
 </head>
 <body>
     <div class="topbar">
@@ -158,11 +158,14 @@
             <div class="container">
                 <div class="section-head">
                     <h2>Certificates</h2>
-                    <p class="lead">What I've earned so far, and the certifications I'm working towards.</p>
+                    <p class="lead">Courses and certifications I've completed.</p>
                 </div>
 
+                <!--
+                    ADDING A CERTIFICATE YOU'VE PASSED: copy one <li class="cert"> below, paste it at the top
+                    of the list, and change the name, issuer, date and verify link.
+                -->
                 <div class="cert-group">
-                    <h3>Earned</h3>
                     <ul class="certs">
                         <li class="cert">
                             <span class="cert-name">Microsoft Power BI Data Analyst Professional Certificate (8 courses)</span>
@@ -206,54 +209,6 @@
                     </ul>
                 </div>
 
-                <!--
-                    HOW TO FILL IN A CERTIFICATE ONCE YOU PASS IT
-                    1. Cut the whole <li> for that certificate and paste it into the "Earned" list above.
-                    2. Change class="cert cert-slot" to class="cert".
-                    3. Replace the <span class="cert-status">...</span> line with:
-                         <span class="cert-date">Month Year</span>
-                         <a href="YOUR-VERIFY-LINK" target="_blank" rel="noopener">Verify</a>
-                -->
-                <div class="cert-group">
-                    <h3>Working towards</h3>
-                    <ul class="certs">
-                        <li class="cert cert-slot">
-                            <span class="cert-name">PL-300: Power BI Data Analyst Associate</span>
-                            <span class="cert-issuer">Microsoft</span>
-                            <span class="cert-status is-active">In progress</span>
-                        </li>
-                        <li class="cert cert-slot">
-                            <span class="cert-name">DP-700: Fabric Data Engineer Associate</span>
-                            <span class="cert-issuer">Microsoft</span>
-                            <span class="cert-status">Planned</span>
-                        </li>
-                        <li class="cert cert-slot">
-                            <span class="cert-name">CCST Networking</span>
-                            <span class="cert-issuer">Cisco</span>
-                            <span class="cert-status">Planned</span>
-                        </li>
-                        <li class="cert cert-slot">
-                            <span class="cert-name">CCNA</span>
-                            <span class="cert-issuer">Cisco</span>
-                            <span class="cert-status">Planned</span>
-                        </li>
-                        <li class="cert cert-slot">
-                            <span class="cert-name">Certified in Cybersecurity (CC)</span>
-                            <span class="cert-issuer">ISC2</span>
-                            <span class="cert-status">Planned</span>
-                        </li>
-                        <li class="cert cert-slot">
-                            <span class="cert-name">AZ-900: Azure Fundamentals</span>
-                            <span class="cert-issuer">Microsoft</span>
-                            <span class="cert-status">Planned</span>
-                        </li>
-                        <li class="cert cert-slot">
-                            <span class="cert-name">AI-901: Azure AI Fundamentals</span>
-                            <span class="cert-issuer">Microsoft</span>
-                            <span class="cert-status">Planned</span>
-                        </li>
-                    </ul>
-                </div>
             </div>
         </section>
 

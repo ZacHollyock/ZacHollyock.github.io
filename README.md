@@ -3,7 +3,7 @@
 Plain HTML and CSS, no build step. Open `index.html` in a browser to preview.
 
 - `index.html`: home page (about, projects, experience, certificates, skills, contact)
-- `projects/mine-operations.html`: Iron Wattle Mining Report case study (live Power BI embed). Its layout (at a glance, live report, pages, KPIs, how I built it) is the pattern for every project page
+- `projects/mine-operations.html`: Iron Wattle Mining Report case study (live Power BI embed). Its layout (at a glance, live report, how I built it) is the pattern for every project page
 - `portfolio.css`: personal colours and the page sections; it loads `styles.css`, `tokens.css` and `base.css`
 
 ## Adding a certificate you've passed

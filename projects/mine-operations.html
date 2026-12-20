@@ -49,8 +49,6 @@
             <nav class="page-toc" aria-label="On this page">
                 <a href="#summary">At a glance</a>
                 <a href="#dashboard">Live report</a>
-                <a href="#pages">The pages</a>
-                <a href="#kpis">KPIs</a>
                 <a href="#build">How I built it</a>
             </nav>
         </div>
@@ -97,56 +95,6 @@
                     <iframe class="embed" title="Iron Wattle Mining Power BI report" src="https://app.powerbi.com/view?r=eyJrIjoiNDFmZjA1ODYtMTYzYi00ZTUyLTlhMTAtNGI4MmY4MTBiN2MxIiwidCI6ImE4Y2U5Y2JmLWY5YmMtNDEyNC1iMzU5LWZmYmQxZTMyYTJmZiJ9" loading="lazy" allowfullscreen></iframe>
                     <figcaption>Use the buttons at the top of the report to move between Production, Drill &amp; Blast, Maintenance, HSE and Shift Detail. Best viewed on a computer.</figcaption>
                 </figure>
-            </div>
-        </section>
-
-        <!-- ===== The pages ===== -->
-        <section id="pages" class="section">
-            <div class="container">
-                <div class="case-head">
-                    <h2 class="case-h2">The pages</h2>
-                    <p class="lead">Each page answers one set of questions. The month, pit and shift slicers sit in the same place on every page.</p>
-                </div>
-                <div class="table-wrap">
-                    <table class="kpi-table">
-                        <thead>
-                            <tr><th scope="col">Page</th><th scope="col">What it shows</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>Production</td><td>Actual vs target BCM by month and by pit, BCM by material (waste, ore, low grade) and equipment hours by type.</td></tr>
-                            <tr><td>Drill &amp; Blast</td><td>Metres drilled vs planned by rig and by day, and a shot reconciliation table: planned and drilled metres, rig hours, blasted BCM and hauled BCM for every shot.</td></tr>
-                            <tr><td>Maintenance</td><td>Equipment downtime by unit, breakdowns and planned maintenance.</td></tr>
-                            <tr><td>HSE</td><td>Safety inspections, events and how quickly actions are closed out.</td></tr>
-                            <tr><td>Shift Detail</td><td>A daily log by shift (loads, tonnes, BCM against target, cycle time), daily BCM by shift against target, and the spread of truck payloads in 5 t bins.</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== KPIs: check each definition matches your DAX ===== -->
-        <section id="kpis" class="section">
-            <div class="container">
-                <div class="case-head">
-                    <h2 class="case-h2">The KPIs</h2>
-                    <p class="lead">Each one is a DAX measure, written once and reused on every page.</p>
-                </div>
-                <div class="table-wrap">
-                    <table class="kpi-table">
-                        <thead>
-                            <tr><th scope="col">KPI</th><th scope="col">How it's calculated</th><th scope="col">Page</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>Actual BCM</td><td>Sum of bank cubic metres moved, from the truck trip log</td><td>Production, Shift Detail</td></tr>
-                            <tr><td>Target BCM</td><td>Sum of planned BCM, by pit and shift</td><td>Production, Shift Detail</td></tr>
-                            <tr><td>Variance BCM</td><td>Actual BCM − Target BCM, only where both exist</td><td>Production, Shift Detail</td></tr>
-                            <tr><td>Hauled tonnes and truck loads</td><td>Sum of payload tonnes, and the number of truck trips</td><td>Production, Shift Detail</td></tr>
-                            <tr><td>Avg cycle time</td><td>Average truck cycle time in minutes</td><td>Shift Detail</td></tr>
-                            <tr><td>Metres drilled vs planned</td><td>Sum of metres drilled against planned metres, by rig and day</td><td>Drill &amp; Blast</td></tr>
-                            <tr><td>Blasted BCM and shots blasted</td><td>Sum of BCM reported for each shot, and the number of distinct shots</td><td>Drill &amp; Blast</td></tr>
-                        </tbody>
-                    </table>
-                </div>
             </div>
         </section>
 

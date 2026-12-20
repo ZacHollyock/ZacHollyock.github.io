@@ -3,16 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mine Operations Data Pipeline | Zac Hollyock</title>
-    <meta name="description" content="How I turned messy mine site spreadsheets into one Power BI report for production, maintenance and safety, step by step.">
+    <title>Iron Wattle Mining Report | Zac Hollyock</title>
+    <meta name="description" content="A five-page Power BI report for a synthetic WA open-pit contractor: load and haul, drill and blast, maintenance and safety, from raw logs to a star schema.">
     <meta name="theme-color" content="#12313A">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238B5E3C'/%3E%3Ctext x='32' y='42' font-family='system-ui,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EZH%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
-    <link rel="stylesheet" href="../portfolio.css?v=4">
-    <!-- Iconify: loads every tool logo on this page -->
-    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+    <link rel="stylesheet" href="../portfolio.css?v=5">
 </head>
 <body id="top">
     <div class="topbar">
@@ -32,100 +30,106 @@
     <header class="page-head">
         <div class="container">
             <a href="../index.html#projects" class="back-link">Back to projects</a>
-            <p class="eyebrow">Data engineering and Power BI</p>
-            <h1>Mine Operations Data Pipeline</h1>
-            <p class="lead">Transforming imperfect site data into a unified production, maintenance and safety dashboard.</p>
+            <p class="eyebrow">Power BI and data modelling</p>
+            <h1>Iron Wattle Mining Report</h1>
+            <p class="lead">One Power BI report for a year of open-pit operations: load and haul, drill and blast, maintenance and safety, all filtered by the same month, pit and shift.</p>
 
             <dl class="case-meta">
-                <div><dt>Role</dt><dd>Solo project: pipeline, model and report</dd></div>
-                <div><dt>Tools</dt><dd>Python, dbt, DuckDB, Power BI, DAX</dd></div>
-                <div><dt>Data</dt><dd>Synthetic, modelled on an iron ore operation</dd></div>
+                <div><dt>Role</dt><dd>Solo project: data prep, model and report</dd></div>
+                <div><dt>Tools</dt><dd>Power BI, Power Query, DAX</dd></div>
+                <div><dt>Data</dt><dd>Synthetic: a WA open-pit contractor, 1 Jan to 31 Dec 2025</dd></div>
                 <div><dt>Status</dt><dd>Ongoing: I keep improving it</dd></div>
             </dl>
 
             <div class="hero-actions">
-                <a class="button" href="#dashboard">See the dashboard</a>
-                <a class="button button-secondary" href="../images/mine-operations-dashboard.pdf" target="_blank" rel="noopener">Report as PDF</a>
-                <!-- When you're happy to share it, add the .pbix file to files/ and uncomment:
-                <a class="button button-secondary" href="../files/mine-operations.pbix" download>Download .pbix</a>
-                -->
+                <a class="button" href="#dashboard">See the live report</a>
+                <a class="button button-secondary" href="https://app.powerbi.com/view?r=eyJrIjoiNDFmZjA1ODYtMTYzYi00ZTUyLTlhMTAtNGI4MmY4MTBiN2MxIiwidCI6ImE4Y2U5Y2JmLWY5YmMtNDEyNC1iMzU5LWZmYmQxZTMyYTJmZiJ9" target="_blank" rel="noopener">Open full screen</a>
             </div>
 
             <nav class="page-toc" aria-label="On this page">
                 <a href="#summary">At a glance</a>
-                <a href="#dashboard">Dashboard</a>
+                <a href="#dashboard">Live report</a>
+                <a href="#pages">The pages</a>
                 <a href="#kpis">KPIs</a>
-                <a href="#pipeline">How I built it</a>
+                <a href="#build">How I built it</a>
             </nav>
         </div>
     </header>
 
     <main>
-        <!-- ===== At a glance: what a busy reader wants first ===== -->
+        <!-- ===== At a glance ===== -->
         <section id="summary" class="section">
             <div class="container">
                 <h2 class="case-h2">At a glance</h2>
                 <dl class="glance">
                     <div class="glance-item">
                         <dt>The problem</dt>
-                        <dd>Mine site data was spread across messy Excel files with no single source of truth.</dd>
+                        <dd>Haul, drill, blast, maintenance, safety, fuel and cost data each sat in its own log, with typos, blanks, duplicates and mixed date formats.</dd>
                     </div>
                     <div class="glance-item">
                         <dt>Who it's for</dt>
-                        <dd>Site teams who track production, maintenance and safety.</dd>
+                        <dd>Site and contract managers who need to compare actual production with target, by pit, shift and shot.</dd>
                     </div>
                     <div class="glance-item">
                         <dt>What I built</dt>
-                        <dd>A pipeline that ingests, cleans and models the data into a star schema, and a three-page Power BI report on top.</dd>
+                        <dd>A cleaned star schema model with shared date, equipment, pit, shift and shot dimensions, and a five-page report on top.</dd>
                     </div>
                     <div class="glance-item">
                         <dt>The result</dt>
-                        <dd>One report for production, maintenance and safety, filtered by the same date, crew and equipment slicers.</dd>
+                        <dd>Every shot can be followed from metres drilled to BCM blasted to BCM hauled, and every page filters the same way.</dd>
                     </div>
                 </dl>
-                <p class="demo-note">Demo project: built on synthetic data modelled on a typical iron ore operation, to show the whole process end to end.</p>
+                <p class="demo-note">Demo project: built on a generated, synthetic dataset for a typical WA open-pit contractor (259,335 truck trips, 37 pieces of equipment, 174 blast shots). No real company data is used.</p>
             </div>
         </section>
 
-        <!-- ===== The dashboard: the result first, the build after ===== -->
+        <!-- ===== Live report ===== -->
         <section id="dashboard" class="section">
             <div class="container">
                 <div class="case-head">
-                    <h2 class="case-h2">The dashboard</h2>
-                    <p class="lead">One report covering production, maintenance and safety, filtered by the same date, crew and equipment slicers.</p>
+                    <h2 class="case-h2">The live report</h2>
+                    <p class="lead">This is the real report, not a picture of it. Click around, change the slicers and move between pages.</p>
                 </div>
 
-                <!-- LIVE REPORT: Power BI Publish to web link (synthetic data, public by design).
+                <!-- Power BI Publish to web link (synthetic data, public by design).
                      To update the report, republish from Power BI Desktop; this link stays the same. -->
                 <figure class="demo frame">
                     <iframe class="embed" title="Iron Wattle Mining Power BI report" src="https://app.powerbi.com/view?r=eyJrIjoiNDFmZjA1ODYtMTYzYi00ZTUyLTlhMTAtNGI4MmY4MTBiN2MxIiwidCI6ImE4Y2U5Y2JmLWY5YmMtNDEyNC1iMzU5LWZmYmQxZTMyYTJmZiJ9" loading="lazy" allowfullscreen></iframe>
-                    <figcaption>Live, interactive Power BI report: use the page buttons at the top to move between Production Overview, Shift Detail, Drill &amp; Blast, Maintenance and HSE. Best viewed on a computer.</figcaption>
+                    <figcaption>Use the buttons at the top of the report to move between Production, Drill &amp; Blast, Maintenance, HSE and Shift Detail. Best viewed on a computer.</figcaption>
                 </figure>
-
-                <div class="tabs">
-                    <div class="tab-buttons">
-                        <button type="button" class="tab-button active" data-tab="dash-production">Production</button>
-                        <button type="button" class="tab-button" data-tab="dash-maintenance">Maintenance</button>
-                        <button type="button" class="tab-button" data-tab="dash-hse">HSE</button>
-                    </div>
-
-                    <img src="../images/dashboard_production.png" alt="Production dashboard showing total tonnes, load count, payload compliance, strip ratio and tonnes by shift, destination and truck" width="1800" height="1032"
-                         class="stage-img tab-panel active" id="dash-production">
-                    <img src="../images/dashboard_maintenance.png" alt="Maintenance dashboard showing physical availability, MTBF, MTTR, a downtime Pareto by component, bad-actor scatter and downtime heatmap" width="1800" height="1032"
-                         class="stage-img tab-panel" id="dash-maintenance">
-                    <img src="../images/dashboard_hse.png" alt="HSE dashboard showing a crew safety scorecard, weekly hazard reports vs near misses, hazard reports by role and crew rankings" width="1800" height="1032"
-                         class="stage-img tab-panel" id="dash-hse">
-                </div>
-                <p class="report-link"><a href="../images/mine-operations-dashboard.pdf" target="_blank" rel="noopener">Download the full report (PDF)</a></p>
             </div>
         </section>
 
-        <!-- ===== KPIs: what each number means. Check each definition matches your DAX ===== -->
+        <!-- ===== The pages ===== -->
+        <section id="pages" class="section">
+            <div class="container">
+                <div class="case-head">
+                    <h2 class="case-h2">The pages</h2>
+                    <p class="lead">Each page answers one set of questions. The month, pit and shift slicers sit in the same place on every page.</p>
+                </div>
+                <div class="table-wrap">
+                    <table class="kpi-table">
+                        <thead>
+                            <tr><th scope="col">Page</th><th scope="col">What it shows</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Production</td><td>Actual vs target BCM by month and by pit, BCM by material (waste, ore, low grade) and equipment hours by type.</td></tr>
+                            <tr><td>Drill &amp; Blast</td><td>Metres drilled vs planned by rig and by day, and a shot reconciliation table: planned and drilled metres, rig hours, blasted BCM and hauled BCM for every shot.</td></tr>
+                            <tr><td>Maintenance</td><td>Equipment downtime by unit, breakdowns and planned maintenance.</td></tr>
+                            <tr><td>HSE</td><td>Safety inspections, events and how quickly actions are closed out.</td></tr>
+                            <tr><td>Shift Detail</td><td>A daily log by shift (loads, tonnes, BCM against target, cycle time), daily BCM by shift against target, and the spread of truck payloads in 5 t bins.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== KPIs: check each definition matches your DAX ===== -->
         <section id="kpis" class="section">
             <div class="container">
                 <div class="case-head">
                     <h2 class="case-h2">The KPIs</h2>
-                    <p class="lead">Each one is a DAX measure, defined once and reused across every page.</p>
+                    <p class="lead">Each one is a DAX measure, written once and reused on every page.</p>
                 </div>
                 <div class="table-wrap">
                     <table class="kpi-table">
@@ -133,13 +137,13 @@
                             <tr><th scope="col">KPI</th><th scope="col">How it's calculated</th><th scope="col">Page</th></tr>
                         </thead>
                         <tbody>
-                            <tr><td>Total tonnes</td><td>Sum of payload across all loads</td><td>Production</td></tr>
-                            <tr><td>Payload compliance</td><td>Share of loads within the target payload range</td><td>Production</td></tr>
-                            <tr><td>Strip ratio</td><td>Waste tonnes ÷ ore tonnes</td><td>Production</td></tr>
-                            <tr><td>Physical availability</td><td>(Calendar hours − downtime hours) ÷ calendar hours</td><td>Maintenance</td></tr>
-                            <tr><td>MTBF</td><td>Operating hours ÷ number of failures</td><td>Maintenance</td></tr>
-                            <tr><td>MTTR</td><td>Downtime hours ÷ number of failures</td><td>Maintenance</td></tr>
-                            <tr><td>Hazard reports vs near misses</td><td>Weekly count of each, by crew and role</td><td>HSE</td></tr>
+                            <tr><td>Actual BCM</td><td>Sum of bank cubic metres moved, from the truck trip log</td><td>Production, Shift Detail</td></tr>
+                            <tr><td>Target BCM</td><td>Sum of planned BCM, by pit and shift</td><td>Production, Shift Detail</td></tr>
+                            <tr><td>Variance BCM</td><td>Actual BCM − Target BCM, only where both exist</td><td>Production, Shift Detail</td></tr>
+                            <tr><td>Hauled tonnes and truck loads</td><td>Sum of payload tonnes, and the number of truck trips</td><td>Production, Shift Detail</td></tr>
+                            <tr><td>Avg cycle time</td><td>Average truck cycle time in minutes</td><td>Shift Detail</td></tr>
+                            <tr><td>Metres drilled vs planned</td><td>Sum of metres drilled against planned metres, by rig and day</td><td>Drill &amp; Blast</td></tr>
+                            <tr><td>Blasted BCM and shots blasted</td><td>Sum of BCM reported for each shot, and the number of distinct shots</td><td>Drill &amp; Blast</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -147,167 +151,121 @@
         </section>
 
         <!-- ===== How I built it ===== -->
-        <section id="pipeline" class="section">
+        <section id="build" class="section">
             <div class="container">
                 <h2>How I built it</h2>
 
-                <!-- ===== Stage 1: Raw data ===== -->
                 <div class="stage">
                     <div class="stage-text">
                         <h3>Raw data</h3>
-                        <p>Production, maintenance and HSE data arrived as separate Excel files with inconsistent equipment IDs, mixed date formats, duplicate rows and missing shifts.</p>
+                        <p>The dataset is generated: a year of shift-by-shift logs for a synthetic WA open-pit contractor, with errors added on purpose the way they turn up on site. These rows are from the drill log. Problems are shaded red: lower-case IDs with stray spaces (shown as dots), a stray letter on a code, a misspelt pit name, a date in the wrong format, blank cells and a row entered twice.</p>
                     </div>
-
-                    <div class="tabs">
-                        <div class="tab-buttons">
-                            <button type="button" class="tab-button active" data-tab="production">Production</button>
-                            <button type="button" class="tab-button" data-tab="maintenance">Maintenance</button>
-                            <button type="button" class="tab-button" data-tab="hse">HSE</button>
-                        </div>
-
-                        <img src="../images/messy_data_sample.jpg" alt="Raw production export with problems highlighted" width="2453" height="910"
-                             class="stage-img tab-panel active" id="production">
-                        <img src="../images/maintenance_data_sample.jpg" alt="Raw maintenance downtime log with problems highlighted" width="2640" height="910"
-                             class="stage-img tab-panel" id="maintenance">
-                        <img src="../images/hse_data_sample.jpg" alt="Raw HSE leading indicator matrix with problems highlighted" width="2057" height="1029"
-                             class="stage-img tab-panel" id="hse">
+                    <div class="table-wrap">
+<table class="data-table">
+<thead><tr><th scope="col">Log ID</th><th scope="col">Date</th><th scope="col">Shift</th><th scope="col">Crew</th><th scope="col">Pit</th><th scope="col">Rig</th><th scope="col">Shot</th><th scope="col">Planned m</th><th scope="col">Drilled m</th><th scope="col">Rig h</th><th scope="col">Delay</th></tr></thead><tbody>
+<tr><td>DRLOG-066-DR003</td><td>2025-02-02</td><td>NS</td><td class="cell-bad">&middot;b&middot;</td><td>Pit C</td><td>DR003</td><td>C-405-106</td><td>180</td><td>190.0</td><td>9.4</td><td>D007</td></tr>
+<tr><td>DRLOG-251-DR002</td><td>2025-05-06</td><td>DS</td><td>A</td><td>Pit B</td><td>DR002</td><td>B-380-119</td><td>160</td><td>194.7</td><td>9.7</td><td>D002</td></tr>
+<tr><td>DRLOG-097-DR003</td><td class="cell-bad">2025/02/18</td><td>DS</td><td>C</td><td>Pit C</td><td>DR003</td><td>C-405-108</td><td>160</td><td>138.6</td><td>9.6</td><td>D007</td></tr>
+<tr><td>DRLOG-125-DR002</td><td>2025-03-04</td><td>DS</td><td>A</td><td class="cell-bad">Pitt B</td><td>DR002</td><td>B-385-110</td><td>190</td><td>133.1</td><td>9.1</td><td>D003</td></tr>
+<tr><td class="cell-bad">DRLOG-251-DR002</td><td class="cell-bad">2025-05-06</td><td class="cell-bad">DS</td><td class="cell-bad">A</td><td class="cell-bad">Pit B</td><td class="cell-bad">DR002</td><td class="cell-bad">B-380-119</td><td class="cell-bad">160</td><td class="cell-bad">194.7</td><td class="cell-bad">9.7</td><td class="cell-bad">D002</td></tr>
+<tr><td>DRLOG-329-DR002</td><td>2025-06-14</td><td>DS</td><td>C</td><td>Pit B</td><td class="cell-bad"><em>blank</em></td><td>&ndash;</td><td>0</td><td>0.0</td><td>0.6</td><td>D007</td></tr>
+<tr><td>DRLOG-526-DR002</td><td>2025-09-20</td><td>NS</td><td class="cell-bad"><em>blank</em></td><td>Pit B</td><td>DR002</td><td>&ndash;</td><td>0</td><td>0.0</td><td>0.3</td><td>D007</td></tr>
+<tr><td>DRLOG-659-DR001</td><td>2025-11-26</td><td>DS</td><td>C</td><td>Pit A</td><td>DR001</td><td>&ndash;</td><td>0</td><td>0.0</td><td>0.5</td><td class="cell-bad">&middot;d002&middot;</td></tr>
+</tbody></table>
                     </div>
                 </div>
 
-                <!-- ===== Transition: Ingest ===== -->
-                <div class="transition">
-                    <p class="transition-step">Ingest</p>
-                    <div class="transition-body">
-                        <p class="transition-text">All Excel sheets are loaded into the raw layer unchanged, tagged with their source file and sheet.</p>
-                        <ul class="skills transition-tools">
-                            <li><iconify-icon icon="logos:python"></iconify-icon> Python</li>
-                            <li><iconify-icon icon="logos:pandas"></iconify-icon> pandas</li>
-                            <li><iconify-icon icon="devicon:duckdb"></iconify-icon> DuckDB</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- ===== Stage 2: Cleaning ===== -->
                 <div class="stage">
                     <div class="stage-text">
                         <h3>Cleaning</h3>
-                        <p>The same records after cleaning in dbt. Every cell that was wrong in the raw data is shaded green: IDs standardised, names matched to the roster, dates and units fixed, duplicates removed, and new columns such as downtime hours and failed component worked out.</p>
+                        <p>The same rows after cleaning. Every value that was fixed is shaded green: IDs trimmed and made upper case, stray letters removed, pit names rebuilt from the pit code, dates set to one format, a missing rig filled from the log ID, a missing crew filled from the other rigs on that shift, and the duplicate row removed. Across the whole drill log, 2,197 rows became 2,190.</p>
                     </div>
-
-                    <div class="tabs">
-                        <div class="tab-buttons">
-                            <button type="button" class="tab-button active" data-tab="clean-production">Production</button>
-                            <button type="button" class="tab-button" data-tab="clean-maintenance">Maintenance</button>
-                            <button type="button" class="tab-button" data-tab="clean-hse">HSE</button>
-                        </div>
-
-                        <img src="../images/clean_data_sample.jpg" alt="Production loads after cleaning, fixed values in green" width="2607" height="851"
-                             class="stage-img tab-panel active" id="clean-production">
-                        <img src="../images/clean_maintenance_sample.jpg" alt="Maintenance work orders after cleaning, fixed values in green" width="2728" height="792"
-                             class="stage-img tab-panel" id="clean-maintenance">
-                        <img src="../images/clean_hse_sample.jpg" alt="HSE leading indicators after cleaning, one row per person per day per metric" width="2332" height="1148"
-                             class="stage-img tab-panel" id="clean-hse">
+                    <div class="table-wrap">
+<table class="data-table">
+<thead><tr><th scope="col">Log ID</th><th scope="col">Date</th><th scope="col">Shift</th><th scope="col">Crew</th><th scope="col">Pit</th><th scope="col">Rig</th><th scope="col">Shot</th><th scope="col">Planned m</th><th scope="col">Drilled m</th><th scope="col">Rig h</th><th scope="col">Delay</th></tr></thead><tbody>
+<tr><td>DRLOG-066-DR003</td><td>2025-02-02</td><td>NS</td><td class="cell-fixed">B</td><td>Pit C</td><td>DR003</td><td>C-405-106</td><td>180.0</td><td>190.0</td><td>9.4</td><td>D007</td></tr>
+<tr><td>DRLOG-251-DR002</td><td>2025-05-06</td><td>DS</td><td>A</td><td>Pit B</td><td>DR002</td><td>B-380-119</td><td>160.0</td><td>194.7</td><td>9.7</td><td>D002</td></tr>
+<tr><td>DRLOG-097-DR003</td><td class="cell-fixed">2025-02-18</td><td>DS</td><td>C</td><td>Pit C</td><td>DR003</td><td>C-405-108</td><td>160.0</td><td>138.6</td><td>9.6</td><td>D007</td></tr>
+<tr><td>DRLOG-125-DR002</td><td>2025-03-04</td><td>DS</td><td>A</td><td class="cell-fixed">Pit B</td><td>DR002</td><td>B-385-110</td><td>190.0</td><td>133.1</td><td>9.1</td><td>D003</td></tr>
+<tr><td>DRLOG-329-DR002</td><td>2025-06-14</td><td>DS</td><td>C</td><td>Pit B</td><td class="cell-fixed">DR002</td><td>&ndash;</td><td>0.0</td><td>0.0</td><td>0.6</td><td>D007</td></tr>
+<tr><td>DRLOG-526-DR002</td><td>2025-09-20</td><td>NS</td><td class="cell-fixed">B</td><td>Pit B</td><td>DR002</td><td>&ndash;</td><td>0.0</td><td>0.0</td><td>0.3</td><td>D007</td></tr>
+<tr><td>DRLOG-659-DR001</td><td>2025-11-26</td><td>DS</td><td>C</td><td>Pit A</td><td>DR001</td><td>&ndash;</td><td>0.0</td><td>0.0</td><td>0.5</td><td class="cell-fixed">D002</td></tr>
+</tbody></table>
                     </div>
                 </div>
 
-                <!-- ===== Transition: Model ===== -->
-                <div class="transition">
-                    <p class="transition-step">Model</p>
-                    <div class="transition-body">
-                        <p class="transition-text">Cleaned tables are reshaped into fact and dimension marts in dbt, ready for reporting.</p>
-                        <ul class="skills transition-tools">
-                            <li><iconify-icon icon="logos:dbt-icon"></iconify-icon> dbt</li>
-                            <li><iconify-icon icon="devicon:duckdb"></iconify-icon> DuckDB</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- ===== Stage 3: Data marts ===== -->
                 <div class="stage">
                     <div class="stage-text">
-                        <h3>Data marts</h3>
-                        <p>The clean data is organised into a star schema: three fact tables (loads, downtime and HSE) linked to shared date, equipment and people dimensions. Every report can be filtered the same way, and totals like tonnes are never double counted.</p>
+                        <h3>Data model</h3>
+                        <p>The cleaned tables form a star schema. Fact tables hold the events; shared dimension tables hold the things you filter by. Every relationship is many-to-one and filters one way, so a slicer on one page means the same thing on every page and totals are never double counted.</p>
                     </div>
-
-                    <div class="tabs">
-                        <div class="tab-buttons">
-                            <button type="button" class="tab-button active" data-tab="mart-model">Data model</button>
-                            <button type="button" class="tab-button" data-tab="mart-sample">Mart sample</button>
-                        </div>
-
-                        <img src="../images/data_marts.png" alt="Star schema with fact tables for loads, downtime and HSE linked to date, equipment and people dimensions" width="1080" height="888"
-                             class="stage-img tab-panel active" id="mart-model">
-                        <img src="../images/mart_table.png" alt="Sample rows from the fct_loads mart queried in DuckDB" width="1068" height="823"
-                             class="stage-img tab-panel" id="mart-sample">
-                    </div>
-                </div>
-
-                <!-- ===== Transition: Visualise ===== -->
-                <div class="transition">
-                    <p class="transition-step">Visualise</p>
-                    <div class="transition-body">
-                        <p class="transition-text">The marts feed the Power BI report <a href="#dashboard">shown above</a>, with KPIs calculated once in DAX and reused across every page.</p>
-                        <ul class="skills transition-tools">
-                            <li><iconify-icon icon="logos:microsoft-power-bi"></iconify-icon> Power BI</li>
-                            <li><iconify-icon icon="tabler:math-function"></iconify-icon> DAX</li>
+                    <div>
+                        <p><strong>Facts</strong></p>
+                        <ul class="model-list">
+                            <li><span class="model-kind">Fact</span>Load &amp; Haul</li>
+                            <li><span class="model-kind">Fact</span>Drill Production</li>
+                            <li><span class="model-kind">Fact</span>Blast Production</li>
+                            <li><span class="model-kind">Fact</span>Equipment Hours</li>
+                            <li><span class="model-kind">Fact</span>Maintenance</li>
+                            <li><span class="model-kind">Fact</span>Health &amp; Safety</li>
+                            <li><span class="model-kind">Fact</span>Fuel Consumption</li>
+                            <li><span class="model-kind">Fact</span>Production Targets</li>
+                            <li><span class="model-kind">Fact</span>Costs and Project Claims</li>
+                        </ul>
+                        <p style="margin-top:var(--space-lg)"><strong>Dimensions</strong></p>
+                        <ul class="model-list">
+                            <li><span class="model-kind is-dim">Dim</span>Date</li>
+                            <li><span class="model-kind is-dim">Dim</span>Equipment</li>
+                            <li><span class="model-kind is-dim">Dim</span>Pit</li>
+                            <li><span class="model-kind is-dim">Dim</span>Shift</li>
+                            <li><span class="model-kind is-dim">Dim</span>Shot</li>
+                            <li><span class="model-kind is-dim">Dim</span>Materials</li>
                         </ul>
                     </div>
                 </div>
 
-            </div>
-        </section>
-
-        <!-- ===== READY TO FILL IN (hidden until you uncomment each one) =====
-
-        KEY DAX MEASURES: paste two or three of your real measures.
-        <section id="dax" class="section">
-            <div class="container stage">
-                <div class="stage-text">
-                    <h3>Key DAX measures</h3>
-                    <p>One line on what makes these interesting.</p>
-                </div>
-                <div class="dax-list">
-                    <figure class="dax">
-                        <figcaption>Measure name</figcaption>
-<pre><code>Measure Name =
-DIVIDE ( [Something], [Something Else] )</code></pre>
-                        <p class="dax-note">Why it's written this way.</p>
-                    </figure>
-                </div>
-            </div>
-        </section>
-
-        WHAT THE REPORT SHOWS: three findings from the data, each with the evidence and what a manager could do.
-        <section id="insights" class="section">
-            <div class="container">
-                <div class="case-head">
-                    <h2 class="case-h2">What the report shows</h2>
-                    <p class="lead">Findings from the demo data, and what a site team could do about each one.</p>
-                </div>
-                <ol class="insights">
-                    <li>
-                        <h3>Finding, as a plain sentence</h3>
-                        <p>The evidence: which visual, which number.</p>
-                        <p class="insight-action">What to do about it.</p>
-                    </li>
-                </ol>
-            </div>
-        </section>
-
-        DESIGN CHOICES AND NEXT STEPS
-        <section id="next" class="section">
-            <div class="container pair-cols">
-                <div>
-                    <h2 class="case-h2">Design choices</h2>
-                    <ul class="case-list"><li>Why the layout, colours, drill-through and slicers are the way they are.</li></ul>
-                </div>
-                <div>
-                    <h2 class="case-h2">What I'd do next</h2>
-                    <ul class="case-list"><li>The next improvement you plan, and what you'd do differently.</li></ul>
+                <div class="stage">
+                    <div class="stage-text">
+                        <h3>Key DAX</h3>
+                        <p>Two calculated tables hold the model together, and the variance measure stays blank instead of showing a misleading number when one side is missing.</p>
+                    </div>
+                    <div class="dax-list">
+                        <figure class="dax">
+                            <figcaption>Dim Shot (calculated table)</figcaption>
+<pre><code>Dim Shot =
+FILTER (
+    DISTINCT ( UNION (
+        DISTINCT ( 'Blast Production'[Shot_ID] ),
+        DISTINCT ( 'Drill Production'[Shot_ID] ),
+        DISTINCT ( 'Load &amp; Haul'[Shot] ),
+        ...
+    ) ),
+    NOT ISBLANK ( [Shot_ID] ) &amp;&amp; [Shot_ID] &lt;&gt; ""
+)</code></pre>
+                            <p class="dax-note">Every table that mentions a shot links to this one list, so a shot can be followed from drilling to blasting to hauling.</p>
+                        </figure>
+                        <figure class="dax">
+                            <figcaption>Dim Date (calculated table)</figcaption>
+<pre><code>Dim Date =
+VAR _Min = MINX ( { MIN ( 'Load &amp; Haul'[Shift_Date] ), MIN ( 'Drill Production'[Report_Date] ), ... }, [Value] )
+VAR _Max = MAXX ( { MAX ( 'Load &amp; Haul'[Shift_Date] ), MAX ( 'Drill Production'[Report_Date] ), ... }, [Value] )
+RETURN
+    CALENDAR ( DATE ( YEAR ( _Min ), 1, 1 ), DATE ( YEAR ( _Max ), 12, 31 ) )</code></pre>
+                            <p class="dax-note">The calendar grows by itself to cover every date in the data, in whole years.</p>
+                        </figure>
+                        <figure class="dax">
+                            <figcaption>Variance BCM</figcaption>
+<pre><code>Variance BCM =
+IF (
+    NOT ISBLANK ( [Actual BCM SUM] ) &amp;&amp; NOT ISBLANK ( [Target BCM SUM] ),
+    [Actual BCM SUM] - [Target BCM SUM]
+)</code></pre>
+                            <p class="dax-note">Returns blank, not a full negative target, on shifts with no actuals recorded.</p>
+                        </figure>
+                    </div>
                 </div>
             </div>
         </section>
-        ===== -->
 
         <nav class="case-nav" aria-label="More projects">
             <div class="container case-nav-inner">

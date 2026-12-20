@@ -199,7 +199,7 @@ footer { padding-block: var(--space-3xl) var(--space-2xl); border-top: var(--rul
 .stage-text h3 { font-size: var(--text-2xl); margin-bottom: var(--space-sm); }
 .stage-text p { color: var(--color-muted); }
 .stage { counter-increment: stage; }
-#pipeline { counter-reset: stage; }
+#pipeline, #build { counter-reset: stage; }
 .stage-text::before { content: counter(stage, decimal-leading-zero); display: block; font-family: var(--font-outlier); color: var(--color-accent); font-size: var(--text-sm); margin-bottom: var(--space-sm); }
 .stage .tabs { min-width: 0; }
 

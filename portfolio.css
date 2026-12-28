@@ -224,3 +224,4 @@ h2 + .case-list { margin-top: 0; }
 }
 .case-pipeline .stage-text::before { display: none; }
 .case-pipeline #layers .stage:first-child { border-top: 0; padding-top: 0; }
+.stage-text .table-wrap + p { margin-top: var(--space-md); }

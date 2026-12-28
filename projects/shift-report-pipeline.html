@@ -36,7 +36,7 @@
 
             <dl class="case-meta">
                 <div><dt>Role</dt><dd>Solo project, with AI-assisted code review and tests</dd></div>
-                <div><dt>Tools</dt><dd>Python, pandas, SQLite, pytest</dd></div>
+                <div><dt>Tools</dt><dd>Python, pandas, SQLite, pytest, GitHub Actions</dd></div>
                 <div><dt>Data</dt><dd>Synthetic: six demo shifts plus four broken files</dd></div>
             </dl>
 
@@ -129,7 +129,7 @@
                                 </tbody>
                             </table>
                         </div>
-                        <p>Every file is logged with its result and reason, and 8 pytest tests cover the checks and the reload.</p>
+                        <p>Every file is logged with its result and reason, and 8 pytest tests cover the checks and the reload. A GitHub Actions workflow runs the load, the checks and the tests automatically on every push.</p>
                     </div>
                     <figure class="frame shot">
                         <a href="../images/pipeline-check.png" target="_blank" rel="noopener"><img src="../images/pipeline-check.png" alt="Terminal output of python src/check.py: row counts for raw and clean tables, then BCM per shift from the clean view for six shifts from 22 to 24 December. The 23 December night shift shows revision 2 with 296 loads and 13,225 BCM." width="1280" height="828" loading="lazy"></a>

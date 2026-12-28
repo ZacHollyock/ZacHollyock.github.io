@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
-    <link rel="stylesheet" href="portfolio.css?v=6">
+    <link rel="stylesheet" href="portfolio.css?v=7">
 </head>
 <body>
     <div class="topbar">
@@ -61,26 +61,10 @@
             <div class="container">
                 <div class="section-head">
                     <h2>Projects</h2>
-                    <p class="lead">A web-based shift report for supervisors, and a complete Power BI semantic model built from messy mine data.</p>
+                    <p class="lead">Three projects that follow site data from the pit to the report: capture it at the end of each shift, check and store it, then report on it in Power BI.</p>
                 </div>
 
                 <div class="cards">
-                    <a class="card card-feature" href="projects/mine-operations.html">
-                        <div>
-                            <p class="card-tag">Power BI and data modelling</p>
-                            <h3>Iron Wattle Mining Report</h3>
-                            <p>A year of messy open-pit logs (load and haul, drill and blast, maintenance and safety) cleaned and modelled into a star schema, then brought together in one five-page Power BI report you can use live.</p>
-                            <p>Built on a generated, synthetic dataset for a WA open-pit contractor.</p>
-                            <ul class="skills" aria-label="Tools used">
-                                <li>Power BI</li><li>Power Query</li><li>DAX</li><li>Star schema</li>
-                            </ul>
-                            <p class="project-link">See the live report</p>
-                        </div>
-                        <figure class="frame" style="margin:0">
-                            <img src="images/iron-wattle-production.jpg?v=2" alt="Production page of the Iron Wattle Mining Power BI report: actual vs target BCM by month and pit, BCM by material and equipment hours by type" width="1676" height="941" loading="lazy">
-                        </figure>
-                    </a>
-
                     <a class="card card-feature" href="https://zachollyock.github.io/shift-report/">
                         <div>
                             <p class="card-tag">Web app and Excel automation</p>
@@ -94,6 +78,38 @@
                         </div>
                         <figure class="frame" style="margin:0">
                             <img src="images/shift-report-app.jpg" alt="Shift Report app for a sample day shift: estimated BCM moved against target, truck loads, tonnes, metres drilled, availability, utilisation and safety items, above the shift details and crew on shift, with saved and ready to export status" width="1390" height="867" loading="lazy">
+                        </figure>
+                    </a>
+
+                    <a class="card card-feature" href="projects/shift-report-pipeline.html">
+                        <div>
+                            <p class="card-tag">Python and data engineering</p>
+                            <h3>Shift Report Pipeline</h3>
+                            <p>A Python pipeline that picks up those shift report exports as they land, checks each one, and stacks every good shift into one SQLite database for Power BI. Drafts, negative loads and impossible hours are rejected with a reason, and a corrected revision replaces the original.</p>
+                            <p>Raw tables keep everything; clean views keep the latest revision, so a file sent twice never double counts. Built and tested on synthetic demo files.</p>
+                            <ul class="skills" aria-label="Tools used">
+                                <li>Python</li><li>pandas</li><li>SQLite</li><li>pytest</li>
+                            </ul>
+                            <p class="project-link">See how it works</p>
+                        </div>
+                        <figure class="frame" style="margin:0">
+                            <img src="images/shift-report-pipeline.jpg" alt="Pipeline flow from incoming files through checks, raw tables and clean views to Power BI, above a terminal run where seven demo shift reports load and three are rejected: a draft, negative loads and BCM, and hours over 12" width="2000" height="1080" loading="lazy">
+                        </figure>
+                    </a>
+
+                    <a class="card card-feature" href="projects/mine-operations.html">
+                        <div>
+                            <p class="card-tag">Power BI and data modelling</p>
+                            <h3>Iron Wattle Mining Report</h3>
+                            <p>A year of messy open-pit logs (load and haul, drill and blast, maintenance and safety) cleaned and modelled into a star schema, then brought together in one five-page Power BI report you can use live.</p>
+                            <p>Built on a generated, synthetic dataset for a WA open-pit contractor.</p>
+                            <ul class="skills" aria-label="Tools used">
+                                <li>Power BI</li><li>Power Query</li><li>DAX</li><li>Star schema</li>
+                            </ul>
+                            <p class="project-link">See the live report</p>
+                        </div>
+                        <figure class="frame" style="margin:0">
+                            <img src="images/iron-wattle-production.jpg?v=2" alt="Production page of the Iron Wattle Mining Power BI report: actual vs target BCM by month and pit, BCM by material and equipment hours by type" width="1676" height="941" loading="lazy">
                         </figure>
                     </a>
 
@@ -238,7 +254,7 @@
                     </div>
                     <div>
                         <h3>Data preparation and modelling</h3>
-                        <ul class="skills"><li>Power Query</li><li>Data cleaning</li><li>Star schema modelling</li></ul>
+                        <ul class="skills"><li>Python</li><li>pandas</li><li>SQLite</li><li>Power Query</li><li>Data cleaning</li><li>Star schema modelling</li></ul>
                     </div>
                     <div>
                         <h3>Automation and AI</h3>
@@ -250,7 +266,7 @@
                     </div>
                     <div>
                         <h3>Tools</h3>
-                        <ul class="skills"><li>Git</li><li>GitHub</li><li>VS Code</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                        <ul class="skills"><li>Git</li><li>GitHub</li><li>VS Code</li><li>pytest</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
                     </div>
                 </div>
             </div>

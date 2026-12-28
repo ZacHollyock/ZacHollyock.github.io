@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shift Report Pipeline | Zac Hollyock</title>
+    <meta name="description" content="A Python pipeline that checks end-of-shift production reports as they land, rejects bad files with a reason, and stacks good ones into raw tables and clean views for Power BI.">
+    <meta name="theme-color" content="#12313A">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238B5E3C'/%3E%3Ctext x='32' y='42' font-family='system-ui,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EZH%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+    <link rel="stylesheet" href="../portfolio.css?v=7">
+</head>
+<body id="top" class="case-pipeline">
+    <div class="topbar">
+        <div class="container topbar-inner">
+            <a href="../index.html" class="brand wordmark" aria-label="Zac Hollyock home"><span class="wordmark-mark" aria-hidden="true">ZH</span>Zac Hollyock</a>
+            <nav aria-label="Main">
+                <ul>
+                    <li><a href="../index.html#about">About</a></li>
+                    <li><a href="../index.html#projects">Projects</a></li>
+                    <li><a href="../index.html#certificates">Certificates</a></li>
+                    <li><a href="../index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <header class="page-head">
+        <div class="container">
+            <a href="../index.html#projects" class="back-link">Back to projects</a>
+            <p class="eyebrow">Python and data engineering</p>
+            <h1>Shift Report Pipeline</h1>
+            <p class="lead">A Python pipeline that checks every end-of-shift report as it lands, keeps bad files out with a reason, and stacks the good ones into one database that Power BI reads.</p>
+
+            <dl class="case-meta">
+                <div><dt>Role</dt><dd>Solo project, with AI-assisted code review and tests</dd></div>
+                <div><dt>Tools</dt><dd>Python, pandas, SQLite, pytest</dd></div>
+                <div><dt>Data</dt><dd>Synthetic: six shifts at Iron Wattle (demo), Pit 3, plus four broken files</dd></div>
+            </dl>
+
+            <div class="hero-actions">
+                <a class="button" href="#how">See how it works</a>
+                <!-- Once the repo is public, switch this on:
+                <a class="button button-secondary" href="https://github.com/ZacHollyock/shift-report-pipeline" target="_blank" rel="noopener">View the code</a>
+                -->
+            </div>
+
+            <nav class="page-toc" aria-label="On this page">
+                <a href="#summary">At a glance</a>
+                <a href="#how">How it works</a>
+                <a href="#checks">What the checks catch</a>
+                <a href="#layers">Raw and clean layers</a>
+                <a href="#production">In production</a>
+                <a href="#learned">What I learned</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===== At a glance ===== -->
+        <section id="summary" class="section">
+            <div class="container">
+                <h2 class="case-h2">At a glance</h2>
+                <dl class="glance">
+                    <div class="glance-item">
+                        <dt>The problem</dt>
+                        <dd>Each shift's production report is a separate Excel file. Nobody catches a typo, a half-finished draft or a report sent twice until the monthly numbers don't add up.</dd>
+                    </div>
+                    <div class="glance-item">
+                        <dt>Who it's for</dt>
+                        <dd>Site and production engineers who want one trusted history of every shift, without opening workbooks by hand.</dd>
+                    </div>
+                    <div class="glance-item">
+                        <dt>What I built</dt>
+                        <dd>A loader that checks each export, moves it to processed or rejected, logs why, and writes to raw tables with clean views on top.</dd>
+                    </div>
+                    <div class="glance-item">
+                        <dt>The result</dt>
+                        <dd>Ten files in: seven loaded and three rejected, each with a reason. Loading the same six files again changes nothing in the clean views.</dd>
+                    </div>
+                </dl>
+                <p class="demo-note">Demo project: every file is synthetic, exported by my <a href="https://zachollyock.github.io/shift-report/">Shift Report app</a> for a made-up site. No real company data is used.</p>
+            </div>
+        </section>
+
+        <!-- ===== How it works ===== -->
+        <section id="how" class="section">
+            <div class="container">
+                <div class="case-head">
+                    <h2 class="case-h2">How it works</h2>
+                    <p class="lead">Supervisors' exports land in a folder. Every file is checked before anything is written, and every file ends up somewhere with a log entry, so nothing goes missing quietly.</p>
+                </div>
+
+                <figure class="flow-figure">
+                    <ol class="flow" aria-label="Pipeline flow">
+                        <li class="flow-step">
+                            <span class="flow-name">Incoming folder</span>
+                            <span class="flow-note">Shift report exports (.xlsx) land here</span>
+                        </li>
+                        <li class="flow-step is-check">
+                            <span class="flow-name">Checks</span>
+                            <span class="flow-note">Final status, key values, one report per file, no negative loads, hours within the shift</span>
+                            <span class="flow-branch"><strong>Fail:</strong> file moves to rejected, reason goes in the load log</span>
+                        </li>
+                        <li class="flow-step">
+                            <span class="flow-name">Raw tables</span>
+                            <span class="flow-note">Everything that passed, exactly as it came in. Nothing is deleted.</span>
+                        </li>
+                        <li class="flow-step">
+                            <span class="flow-name">Clean views</span>
+                            <span class="flow-note">Latest revision of each report, duplicates removed</span>
+                        </li>
+                        <li class="flow-step is-end">
+                            <span class="flow-name">Power BI</span>
+                            <span class="flow-note">Reads only the clean views</span>
+                        </li>
+                    </ol>
+                </figure>
+
+                <div class="stage">
+                    <div class="stage-text">
+                        <h3>One run, ten files</h3>
+                        <p>Six good shifts, a corrected revision and three files with something wrong. The loader reads two flat tabs from each export (production lines and equipment hours), checks them, and either loads the file or rejects it with the reason.</p>
+                        <p><code>watch.py</code> runs the same load whenever a new file appears, so a supervisor's export is in the database within about ten seconds.</p>
+                    </div>
+                    <figure class="frame shot">
+                        <a href="../images/pipeline-load-run.png" target="_blank" rel="noopener"><img src="../images/pipeline-load-run.png" alt="Terminal output of python src/load_all.py: seven shift reports loaded, then three rejected: a draft (Report is not Final), negative loads and BCM on line 4 for EX02, and hours over 12 for DT14 at 30.7 hours. Done: 7 loaded, 3 rejected." width="1900" height="694" loading="lazy"></a>
+                        <figcaption>Output from a real run on the demo files. File names are shortened to fit; the full names and timestamps go to the log.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Checks ===== -->
+        <section id="checks" class="section">
+            <div class="container">
+                <div class="case-head">
+                    <h2 class="case-h2">What the checks catch</h2>
+                    <p class="lead">I made four broken files on purpose, each a mistake that turns up on site. The reasons below are the pipeline's own messages from the run above.</p>
+                </div>
+                <div class="table-wrap">
+                    <table class="kpi-table">
+                        <thead><tr><th scope="col">Demo file</th><th scope="col">What's wrong with it</th><th scope="col">What the pipeline did</th></tr></thead>
+                        <tbody>
+                            <tr><td>23 Dec night, rev 2</td><td>The supervisor corrected EX02's loads the next morning and re-exported.</td><td><span class="result is-ok">Loaded</span> Replaces rev 1 in the clean views</td></tr>
+                            <tr><td>25 Dec day, draft</td><td>A backup saved mid-shift, before end readings were taken.</td><td><span class="result is-bad">Rejected</span> Report is not Final</td></tr>
+                            <tr><td>25 Dec night</td><td>A minus sign typed in front of one line's loads.</td><td><span class="result is-bad">Rejected</span> Negative Loads on line 4 (EX02); Negative BCM on line 4 (EX02)</td></tr>
+                            <tr><td>26 Dec day</td><td>A truck's end hour-meter reading off by 20.</td><td><span class="result is-bad">Rejected</span> Hours over 12 for DT14 (30.7 hrs)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">The loader also rejects a file that isn't a shift report export, has blank key values, or holds more than one report.</p>
+            </div>
+        </section>
+
+        <!-- ===== Raw and clean ===== -->
+        <section id="layers" class="section">
+            <div class="container">
+                <div class="stage">
+                    <div class="stage-text">
+                        <h3>Raw and clean layers</h3>
+                        <p>The raw tables keep every file that passed, including old revisions and files sent twice, so there's always a record of what arrived. The clean views on top keep only the highest revision of each report and drop exact duplicates.</p>
+                        <p>To test it, I loaded the same six shifts a second time. The raw tables doubled and the clean views didn't move, so a resent file can't double count a shift.</p>
+                        <div class="table-wrap">
+                            <table class="kpi-table">
+                                <thead><tr><th scope="col">Table or view</th><th scope="col">First load</th><th scope="col">Same six again</th></tr></thead>
+                                <tbody>
+                                    <tr><td>raw_production</td><td>33 rows</td><td>62 rows</td></tr>
+                                    <tr><td>production (clean)</td><td>29 rows</td><td>29 rows</td></tr>
+                                    <tr><td>raw_equipment</td><td>140 rows</td><td>260 rows</td></tr>
+                                    <tr><td>equipment (clean)</td><td>120 rows</td><td>120 rows</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <figure class="frame shot">
+                        <a href="../images/pipeline-check.png" target="_blank" rel="noopener"><img src="../images/pipeline-check.png" alt="Terminal output of python src/check.py: row counts for raw and clean tables, then BCM per shift from the clean view for six shifts from 22 to 24 December. The 23 December night shift shows revision 2 with 296 loads and 13,225 BCM." width="1280" height="828" loading="lazy"></a>
+                        <figcaption>The clean view after the first load. The 23 Dec night shift (highlighted) shows rev 2, the supervisor's correction, not the original.</figcaption>
+                    </figure>
+                </div>
+
+                <div class="stage">
+                    <div class="stage-text">
+                        <h3>Logging and tests</h3>
+                        <p>Every file gets a row in a <code>load_log</code> table and a line in <code>pipeline.log</code>: when, which report and revision, loaded or rejected, row counts and the reasons. Eight pytest tests cover each check, the four broken files and the reload staying clean.</p>
+                    </div>
+                    <div class="dax-list">
+                        <figure class="dax">
+                            <figcaption>Clean view (SQLite)</figcaption>
+<pre><code>CREATE VIEW production AS
+SELECT DISTINCT t.*
+FROM raw_production t
+WHERE t.Revision = (
+    SELECT MAX(Revision)
+    FROM raw_production r
+    WHERE r.ReportID = t.ReportID
+)</code></pre>
+                            <p class="dax-note">Each report keeps its own latest revision, so a correction to one shift never hides another.</p>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== In production ===== -->
+        <section id="production" class="section">
+            <div class="container">
+                <div class="case-head">
+                    <h2 class="case-h2">How it would run on site</h2>
+                    <p class="lead">This demo runs on a laptop with SQLite. I haven't built the cloud version, but the check and load logic would carry over almost unchanged.</p>
+                </div>
+                <ul class="insights">
+                    <li>
+                        <h3>Azure</h3>
+                        <p>Exports upload to Blob Storage, an Azure Function runs as each file lands (a blob trigger), and the same raw tables and clean views live in Azure SQL.</p>
+                    </li>
+                    <li>
+                        <h3>Microsoft Fabric</h3>
+                        <p>Files land in a lakehouse, and a Fabric pipeline or notebook loads them into raw and clean tables, with Power BI on top.</p>
+                    </li>
+                    <li>
+                        <h3>What it would add</h3>
+                        <p>An email or Teams alert when a file is rejected, retries when the database is busy, and passwords kept out of the code.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ===== What I learned ===== -->
+        <section id="learned" class="section">
+            <div class="container pair-cols">
+                <div>
+                    <h2 class="case-h2">What I learned</h2>
+                </div>
+                <ul class="case-list">
+                    <li><strong>Never change the raw data.</strong> Keeping every load and cleaning in views means a mistake in the cleaning can be fixed without losing anything.</li>
+                    <li><strong>Make reruns safe.</strong> Files get sent twice on site, so loading one again has to leave the numbers the same.</li>
+                    <li><strong>A rejected file needs a reason.</strong> "Hours over 12 for DT14" tells a supervisor what to fix; a silent skip tells them nothing.</li>
+                    <li><strong>Test with broken data on purpose.</strong> Good files only show the happy path; the four broken ones show that each check actually fires.</li>
+                </ul>
+            </div>
+        </section>
+
+        <nav class="case-nav" aria-label="More projects">
+            <div class="container case-nav-inner">
+                <a href="../index.html#projects">All projects</a>
+                <a href="mine-operations.html">Next: Iron Wattle Mining Report</a>
+            </div>
+        </nav>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <a href="../index.html" class="brand wordmark"><span class="wordmark-mark" aria-hidden="true">ZH</span>Zac Hollyock</a>
+            <ul class="footer-links">
+                <li><a href="../index.html#projects">Projects</a></li>
+                <li><a href="../index.html#certificates">Certificates</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+            <p class="legal">© 2026 Zac Hollyock, Perth WA</p>
+        </div>
+    </footer>
+</body>
+</html>
